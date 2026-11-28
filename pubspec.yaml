@@ -1,0 +1,188 @@
+name: py_tasks2
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.1
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  drift: ^2.34.3
+  sqlite3_flutter_libs: ^0.6.0+eol
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  file_picker: ^8.1.7  # прижат к 8.x: markdraw (рисунок) зовёт FilePicker.platform, в 11+ этот API удалён
+  crypto: ^3.0.7
+  # permission_handler: ^13.0.2
+  permission_handler: ^12.0.3
+  package_info_plus: ^9.0.1  # win32 5.x — общий знаменатель с file_picker 8.x (его требует markdraw); 10.0.0 перевёл пакет на win32 6
+  flutter_riverpod: ^3.4.2
+  flutter_localizations:
+    sdk: flutter
+  # Windows: глобальные горячие клавиши (Ctrl+5 и др.), управление окном
+  # (фокус после глобального нажатия, hide/show), иконка в системном трее.
+  # Все три — Windows/macOS/Linux; на Android пакеты есть, но не
+  # используются (глобальных хоткеев и трея там нет).
+  # ВАЖНО: версии откачены до веток, которые ещё не используют nativeapi
+  # (nativeapi тянет code_assets ^2.1.0, что конфликтует с
+  # native_toolchain_rust 1.0.6 → code_assets ^1.2.1).
+  # Обновлять эти пакеты можно будет только вместе с обновлением Flutter
+  # до 3.50+ и переходом на новый nativeapi.
+  window_manager: ^0.4.2
+  hotkey_manager: ^0.2.3
+  tray_manager: ^0.5.1
+  # ZIP для резервных копий: чистый Dart, работает и на Windows, и на
+  # Android, и в тестах без нативных плагинов (flutter_archive — только
+  # Android/iOS/macOS, Windows не поддерживает).
+  archive: ^4.7.1
+  # Рисунок в заметке: холст markdraw (Excalidraw-подобный, .markdraw-формат).
+  markdraw:
+    path: third_party/markdraw
+  # JPEG-кодирование тумбнейлов (кэш легче PNG). Декод/ресайз — dart:ui
+  # (instantiateImageCodec), здесь только кодирование готового растра.
+  image: ^4.12.0
+  # Медиа: видео и аудио (Windows + Android). Кадр-обложка видео берётся
+  # через Player.screenshot — для этого нужен VideoController, поэтому
+  # media_kit_video здесь не «на будущее», а ради превью. libs_video —
+  # нативные библиотеки (libmpv) для всех платформ сразу.
+  media_kit: ^1.2.6
+  media_kit_video: ^2.0.1
+  media_kit_libs_video: ^1.0.7
+  # PDF: рендер первой страницы для превью (и просмотр — этап 6).
+  pdfx: ^2.11.0
+  # Жест яркости видеоплеера (этап 4 плана медиа) меняет НАСТОЯЩУЮ яркость
+  # экрана, а не рисует затемняющий оверлей. Плагин правит яркость на уровне
+  # приложения — разрешения не нужны, системную он не трогает и по уходу в
+  # фон возвращает сам. Платформы: Android, iOS, macOS, Windows.
+  screen_brightness: ^2.1.11
+  # Системная громкость плееров: свайп меняет громкость устройства, а не
+  # громкость mpv. Платформы: Android и Windows (остальные уже есть у пакета).
+  # Своего нативного кода не нужно: Windows — Core Audio, Android — AudioManager.
+  volume_controller: ^3.7.1
+  # Windows: запуск файла системной программой (ShellExecuteW) и проверка
+  # ассоциации (AssocQueryStringW) через dart:ffi. Пакет уже приходит
+  # транзитивно; здесь он нужен напрямую ради malloc/toNativeUtf16
+  # (своего нативного кода и новых пакетов не появляется).
+  ffi: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.34.5
+  build_runner: ^2.16.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # Иконка трея (Windows): файл нужен tray_manager в рантайме.
+  # Лежит в assets, чтобы путь был стабилен и при flutter run, и в
+  # собранном exe (в отличие от windows/runner/resources — это build-
+  # артефакт, из exe до него не добраться по относительному пути).
+  assets:
+    - assets/icons/tray_icon.ico
+
+  # Шрифт табло таймера/секундомера — свой файл, а не системный моноширинный:
+  # у Windows и Android системные шрифты разные по начертанию и ширине
+  # знаков, из-за чего табло выглядело по-разному. Имя семейства —
+  # AppAppearance.timerFontFamily.
+  #
+  # Основной шрифт интерфейса — настройка программы: TikTok Sans (по
+  # умолчанию), Literata или Golos Text. Все — переменные, каждый объявлен
+  # одним файлом. Имя семейства выбирает AppFont, ставится шрифтом темы в
+  # main.dart, так что его наследует весь текст, который не задаёт СВОЙ
+  # шрифт явно.
+  fonts:
+    - family: RobotoMono
+      fonts:
+        - asset: assets/fonts/RobotoMono-VariableFont_wght.ttf
+    - family: TikTokSans
+      fonts:
+        - asset: assets/fonts/TikTokSans-VariableFont_opsz,slnt,wdth,wght.ttf
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata-VariableFont_opsz,wght.ttf
+    - family: GolosText
+      fonts:
+        - asset: assets/fonts/GolosText-VariableFont_wght.ttf
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+
+dependency_overrides:
+  # markdraw прижимает re_editor к ^0.8.0, а та версия не компилируется на
+  # Flutter 3.44+: там появился член TextInputClient.onFocusReceived
+  # (у flutter_quill/appflowy — та же ошибка). 0.9.0 — фикс («Fix the
+  # compile error in Flutter 3.44.0»). Решатель сам 0.9 не возьмёт:
+  # каретка на 0.x накрывает только 0.8.*, поэтому override. Берём 0.9.0,
+  # не 0.10.0: в 0.10.0 «sperator» переименован в «leadingDivider», а
+  # markdraw зовёт старое имя (markdraw_split_pane.dart:
+  # «sperator: const SizedBox.shrink(),») — 0.10.0 его сломает.
+  # Удалить, когда markdraw выпустит версию со свежим re_editor.
+  re_editor: ^0.9.0
+  irondash_engine_context: ^0.6.0-dev.0
+  native_toolchain_rust: 1.0.6  # Фиксируем версию

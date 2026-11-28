@@ -1,0 +1,4 @@
+Чтобы скомптлтровать на андроид пришлось руками править файл:
+C:\Users\swimc\AppData\Local\Pub\Cache\hosted\pub.dev\super_native_extensions-0.9.1\cargokit\gradle\plugin.gradle
+
+После обновления библиотек он может упать и надо будет его перезаписать, чтобы скомпилировать под Android

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Пути, которые FileProvider отдаёт наружу как content:// (открытие
+     файла системным приложением). root-path — весь диск: файлы лежат в
+     общих папках (/storage/...), доступ к ним уже есть по
+     MANAGE_EXTERNAL_STORAGE. external-path — запасной вариант для
+     внешнего хранилища. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <root-path name="root" path="/" />
+    <external-path name="external" path="." />
+</paths>

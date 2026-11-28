@@ -1,0 +1,45 @@
+{
+    // Используйте IntelliSense, чтобы узнать о возможных атрибутах.
+    // Наведите указатель мыши, чтобы просмотреть описания существующих атрибутов.
+    // Для получения дополнительной информации посетите: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "PY2608Tasks",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "PY2608Tasks (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "PY2608Tasks (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "markdraw",
+            "cwd": "third_party\\markdraw",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "markdraw (profile mode)",
+            "cwd": "third_party\\markdraw",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "markdraw (release mode)",
+            "cwd": "third_party\\markdraw",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

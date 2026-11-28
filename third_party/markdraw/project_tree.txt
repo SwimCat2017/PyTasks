@@ -1,0 +1,364 @@
+==============================================================================
+ДЕРЕВО ПРОЕКТА: markdraw
+ФАЙЛОВ: 315
+ДАТА: 2026-11-18 11:45:05
+==============================================================================
+lib/
+| src/
+| | core/
+| | | alignment/
+| | | | alignment.dart
+| | | | alignment_utils.dart
+| | | | flip_utils.dart
+| | | elements/
+| | | | arrow_element.dart
+| | | | arrow_type.dart
+| | | | diamond_element.dart
+| | | | element.dart
+| | | | element_id.dart
+| | | | elements.dart
+| | | | ellipse_element.dart
+| | | | fill_style.dart
+| | | | frame_element.dart
+| | | | freedraw_element.dart
+| | | | image_crop.dart
+| | | | image_element.dart
+| | | | image_file.dart
+| | | | line_element.dart
+| | | | rectangle_element.dart
+| | | | roundness.dart
+| | | | shape_converter.dart
+| | | | stroke_style.dart
+| | | | text_element.dart
+| | | groups/
+| | | | frame_utils.dart
+| | | | group_utils.dart
+| | | | groups.dart
+| | | history/
+| | | | history.dart
+| | | | history_manager.dart
+| | | io/
+| | | | document_format.dart
+| | | | document_service.dart
+| | | | io.dart
+| | | | scene_document_converter.dart
+| | | layer/
+| | | | layer.dart
+| | | | layer_utils.dart
+| | | library/
+| | | | library.dart
+| | | | library_document.dart
+| | | | library_item.dart
+| | | | library_utils.dart
+| | | math/
+| | | | bounds.dart
+| | | | elbow_routing.dart
+| | | | fractional_index.dart
+| | | | math.dart
+| | | | point.dart
+| | | | size.dart
+| | | scene/
+| | | | scene.dart
+| | | | scene_exports.dart
+| | | serialization/
+| | | | canvas_settings.dart
+| | | | clipboard_codec.dart
+| | | | color_names.dart
+| | | | document_parser.dart
+| | | | document_section.dart
+| | | | document_serializer.dart
+| | | | excalidraw_json_codec.dart
+| | | | excalidraw_lib_codec.dart
+| | | | frontmatter_parser.dart
+| | | | library_codec.dart
+| | | | markdraw_document.dart
+| | | | parse_result.dart
+| | | | serialization.dart
+| | | | sketch_line_parser.dart
+| | | | sketch_line_serializer.dart
+| | editor/
+| | | bindings/
+| | | | arrow_label_utils.dart
+| | | | binding_utils.dart
+| | | | bindings.dart
+| | | | bound_text_utils.dart
+| | | flowchart/
+| | | | flowchart.dart
+| | | | flowchart_creator.dart
+| | | | flowchart_navigator.dart
+| | | | flowchart_utils.dart
+| | | tools/
+| | | | arrow_tool.dart
+| | | | diamond_tool.dart
+| | | | ellipse_tool.dart
+| | | | eraser_tool.dart
+| | | | frame_tool.dart
+| | | | freedraw_tool.dart
+| | | | hand_tool.dart
+| | | | laser_tool.dart
+| | | | line_tool.dart
+| | | | rectangle_tool.dart
+| | | | select_tool.dart
+| | | | text_tool.dart
+| | | | tool.dart
+| | | | tool_factory.dart
+| | | | tools.dart
+| | | clipboard_service.dart
+| | | editor.dart
+| | | editor_state.dart
+| | | grid_snap.dart
+| | | object_snap.dart
+| | | property_panel_state.dart
+| | | tool_result.dart
+| | | tool_shortcuts.dart
+| | | tool_type.dart
+| | rendering/
+| | | export/
+| | | | export.dart
+| | | | export_bounds.dart
+| | | | png_exporter.dart
+| | | | png_metadata.dart
+| | | | svg_element_renderer.dart
+| | | | svg_exporter.dart
+| | | | svg_path_converter.dart
+| | | | zlib_inflate.dart
+| | | | zlib_inflate_native.dart
+| | | | zlib_inflate_stub.dart
+| | | interactive/
+| | | | handle.dart
+| | | | interaction_mode.dart
+| | | | interactive.dart
+| | | | interactive_canvas_painter.dart
+| | | | laser_renderer.dart
+| | | | selection_overlay.dart
+| | | | selection_renderer.dart
+| | | | snap_line.dart
+| | | rough/
+| | | | arrowhead_renderer.dart
+| | | | draw_style.dart
+| | | | freedraw_renderer.dart
+| | | | path_dash_utility.dart
+| | | | rough.dart
+| | | | rough_adapter.dart
+| | | | rough_canvas_adapter.dart
+| | | | rough_path_cache.dart
+| | | element_renderer.dart
+| | | font_resolver.dart
+| | | image_cache.dart
+| | | static_canvas_painter.dart
+| | | text_bounds_validator.dart
+| | | text_renderer.dart
+| | | viewport_culling.dart
+| | | viewport_state.dart
+| | ui/
+| | | canvas_background_picker.dart
+| | | color_picker.dart
+| | | color_utils.dart
+| | | compact_library.dart
+| | | compact_menu.dart
+| | | compact_property_panel.dart
+| | | compact_toolbar.dart
+| | | desktop_toolbar.dart
+| | | editor_canvas.dart
+| | | find_overlay.dart
+| | | font_picker.dart
+| | | hamburger_menu.dart
+| | | help_button.dart
+| | | help_dialog.dart
+| | | keyboard_handler.dart
+| | | library_panel.dart
+| | | link_overlay.dart
+| | | markdraw_app.dart
+| | | markdraw_autocomplete.dart
+| | | markdraw_controller.dart
+| | | markdraw_editor.dart
+| | | markdraw_editor_config.dart
+| | | markdraw_file_handler.dart
+| | | markdraw_grammar.dart
+| | | markdraw_split_pane.dart
+| | | platform_io.dart
+| | | platform_io_native.dart
+| | | platform_io_stub.dart
+| | | property_panel.dart
+| | | property_panel_content.dart
+| | | style_icon_painters.dart
+| | | text_editing_overlay.dart
+| | | theme_buttons.dart
+| | | toggle_chips.dart
+| | | tool_icon.dart
+| | | ui.dart
+| | | zoom_controls.dart
+| markdraw.dart
+test/
+| core/
+| | alignment/
+| | | alignment_utils_test.dart
+| | | flip_utils_test.dart
+| | elements/
+| | | arrow_element_test.dart
+| | | diamond_element_test.dart
+| | | element_id_test.dart
+| | | element_test.dart
+| | | ellipse_element_test.dart
+| | | fill_style_test.dart
+| | | frame_element_test.dart
+| | | freedraw_element_test.dart
+| | | image_element_test.dart
+| | | line_element_test.dart
+| | | rectangle_element_test.dart
+| | | roundness_test.dart
+| | | shape_converter_test.dart
+| | | stroke_style_test.dart
+| | | text_element_test.dart
+| | groups/
+| | | frame_utils_test.dart
+| | | group_utils_test.dart
+| | history/
+| | | history_integration_test.dart
+| | | history_manager_test.dart
+| | io/
+| | | document_service_test.dart
+| | | scene_document_converter_test.dart
+| | layer/
+| | | layer_utils_test.dart
+| | library/
+| | | library_integration_test.dart
+| | | library_item_test.dart
+| | | library_utils_test.dart
+| | math/
+| | | bounds_test.dart
+| | | elbow_routing_test.dart
+| | | fractional_index_test.dart
+| | | point_test.dart
+| | | size_test.dart
+| | scene/
+| | | scene_bounds_test.dart
+| | | scene_test.dart
+| | serialization/
+| | | canvas_settings_test.dart
+| | | clipboard_codec_test.dart
+| | | closed_polygon_test.dart
+| | | color_names_test.dart
+| | | document_parser_test.dart
+| | | document_section_test.dart
+| | | document_serializer_test.dart
+| | | elbow_serialization_test.dart
+| | | excalidraw_json_codec_test.dart
+| | | excalidraw_lib_codec_test.dart
+| | | excalidraw_roundtrip_test.dart
+| | | frame_excalidraw_test.dart
+| | | frame_serialization_test.dart
+| | | frontmatter_parser_test.dart
+| | | grouping_serialization_test.dart
+| | | image_excalidraw_test.dart
+| | | image_serialization_test.dart
+| | | library_codec_test.dart
+| | | link_serialization_test.dart
+| | | markdraw_document_test.dart
+| | | parse_result_test.dart
+| | | roundtrip_test.dart
+| | | scene_name_test.dart
+| | | sketch_line_parser_test.dart
+| | | sketch_line_serializer_test.dart
+| editor/
+| | bindings/
+| | | arrow_binding_drag_test.dart
+| | | arrow_binding_integration_test.dart
+| | | arrow_binding_move_test.dart
+| | | arrow_label_test.dart
+| | | binding_utils_test.dart
+| | | bound_text_utils_test.dart
+| | | elbow_binding_test.dart
+| | flowchart/
+| | | flowchart_creator_test.dart
+| | | flowchart_navigator_test.dart
+| | | flowchart_utils_test.dart
+| | tools/
+| | | arrow_tool_binding_test.dart
+| | | arrow_tool_elbow_test.dart
+| | | arrow_tool_test.dart
+| | | diamond_tool_test.dart
+| | | ellipse_tool_test.dart
+| | | eraser_tool_test.dart
+| | | frame_tool_test.dart
+| | | freedraw_tool_test.dart
+| | | grid_snap_tools_test.dart
+| | | hand_tool_test.dart
+| | | image_import_test.dart
+| | | laser_tool_test.dart
+| | | line_tool_test.dart
+| | | rectangle_tool_test.dart
+| | | select_tool_elbow_test.dart
+| | | select_tool_frame_test.dart
+| | | select_tool_grouping_test.dart
+| | | select_tool_handles_test.dart
+| | | select_tool_image_test.dart
+| | | select_tool_keyboard_test.dart
+| | | select_tool_layer_test.dart
+| | | select_tool_lock_test.dart
+| | | select_tool_multi_test.dart
+| | | select_tool_segment_test.dart
+| | | select_tool_test.dart
+| | | text_tool_test.dart
+| | bound_text_test.dart
+| | clipboard_integration_test.dart
+| | editor_state_test.dart
+| | grid_feature_test.dart
+| | grid_snap_test.dart
+| | object_snap_test.dart
+| | property_panel_state_test.dart
+| | text_editing_test.dart
+| | tool_integration_test.dart
+| | tool_result_test.dart
+| | tool_shortcuts_test.dart
+| golden/
+| | golden_rendering_test.dart
+| rendering/
+| | export/
+| | | export_bounds_test.dart
+| | | png_exporter_test.dart
+| | | png_metadata_test.dart
+| | | svg_element_renderer_test.dart
+| | | svg_exporter_test.dart
+| | | svg_path_converter_test.dart
+| | interactive/
+| | | interactive_canvas_painter_test.dart
+| | | selection_overlay_test.dart
+| | | selection_renderer_test.dart
+| | | snap_line_test.dart
+| | rough/
+| | | arrowhead_renderer_test.dart
+| | | draw_style_test.dart
+| | | freedraw_renderer_test.dart
+| | | path_dash_utility_test.dart
+| | | rough_canvas_adapter_test.dart
+| | | rough_path_cache_test.dart
+| | elbow_rendering_test.dart
+| | element_renderer_test.dart
+| | font_resolver_test.dart
+| | frame_rendering_test.dart
+| | image_rendering_test.dart
+| | rendering_coverage_test.dart
+| | static_canvas_painter_test.dart
+| | text_bounds_validator_test.dart
+| | text_renderer_test.dart
+| | viewport_culling_test.dart
+| | viewport_state_test.dart
+| ui/
+| | accessibility_test.dart
+| | color_picker_eyedropper_test.dart
+| | eyedropper_sampling_test.dart
+| | find_test.dart
+| | frame_opacity_test.dart
+| | link_test.dart
+| | markdraw_autocomplete_test.dart
+| | markdraw_controller_test.dart
+| | markdraw_grammar_test.dart
+| | markdraw_split_pane_test.dart
+| | misc_coverage_test.dart
+| | phase8_1_shortcuts_test.dart
+| | phase8_2_shortcuts_test.dart
+| | phase8_3_shortcuts_test.dart
+| | phase8_4_tools_test.dart
+| | widget_coverage_test.dart
+pubspec.yaml

@@ -1,0 +1,65 @@
+# PY2608Tasks — что не попадает в Git.
+# Проверка одного пути: git check-ignore -v --no-index <путь>
+
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+/build/
+/coverage/
+**/doc/api/
+app.*.symbols
+app.*.map.json
+.widget_preview/
+
+# --- Платформы: сгенерированное и машинное ---
+/windows/flutter/ephemeral/
+/windows/x64/
+/windows/x86/
+*.suo
+*.user
+*.userosscache
+*.[Cc]ache
+/linux/flutter/ephemeral/
+/macos/Flutter/ephemeral/
+/ios/Flutter/ephemeral/
+**/Pods/
+/android/.gradle/
+/android/local.properties
+/android/key.properties
+**/*.keystore
+**/*.jks
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+
+# --- Крупные локальные папки ---
+# Бинарники релизов уходят вложениями в GitHub Releases, в git их нет.
+/releases/
+# Личные архивы проекта и старые исходники. Папки начинаются с «!»,
+# поэтому маска «**/!...», а не «!...» (иначе это отрицание в gitignore).
+**/!Backup/
+**/!Src/
+/.tmp_pdfx/
+
+# --- IDE / редактор ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# --- ОС и мусор ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.pyc
+__pycache__/
+*.swp
+.history
+.svn/

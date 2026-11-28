@@ -1,0 +1,37 @@
+# Переводы строк: в репозитории LF, на Windows-диске CRLF (core.autocrlf=true).
+* text=auto
+
+*.dart text
+*.yaml text
+*.yml text
+*.md text
+*.json text
+*.txt text
+*.xml text
+*.gradle text
+*.kts text
+*.java text
+*.kt text
+*.cmake text
+CMakeLists.txt text
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+
+# Бинарники не нормализуем.
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.ico binary
+*.icns binary
+*.pdf binary
+*.jar binary
+
+# Сгенерированный код.
+lib/core/db/app_database.g.dart linguist-generated=true
